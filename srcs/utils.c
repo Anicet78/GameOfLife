@@ -6,35 +6,55 @@
 /*   By: agruet <agruet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/09 17:37:42 by agruet            #+#    #+#             */
-/*   Updated: 2024/09/10 15:21:44 by agruet           ###   ########.fr       */
+/*   Updated: 2025/10/12 13:38:15 by agruet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "game_of_life.h"
+#include "../headers/game_of_life.h"
 
-int	contains_point(t_point *tab, int size, int x, int y)
+void	free_tab(t_cell **tab, int size)
+{
+	int	i;
+
+	i = 0;
+	if (!tab)
+		return ;
+	while (i < size)
+		free(tab[i++]);
+	free(tab);
+	tab = NULL;
+}
+
+int	contains_cell(t_cell **tab, int size, int x, int y)
 {
 	int	i;
 
 	i = 0;
 	while (i < size)
 	{
-		if (tab[i].x == x && tab[i].y == y)
+		if (tab[i]->x == x && tab[i]->y == y)
 			return (1);
 		i++;
 	}
 	return (0);
 }
 
-int	contains_cell(t_cell *tab, int size, int x, int y)
+int	tab_contains_double(t_cell **tab, t_cell *new_content, int size)
 {
-	int	i;
-
-	i = 0;
+	if (!tab || !new_content)
+		return (0);
+	int	i = 0;
 	while (i < size)
 	{
-		if (tab[i].coords.x == x && tab[i].coords.y == y)
-			return (1);
+		if (tab[i]->x == new_content->x
+			&& tab[i]->y == new_content->y)
+		{
+			if (tab[i]->state == 0)
+				tab[i]->state = 1;
+			else
+				tab[i]->state = 0;
+			return (tab[i]->state + 1);
+		}
 		i++;
 	}
 	return (0);

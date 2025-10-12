@@ -6,11 +6,11 @@
 /*   By: agruet <agruet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/07 16:48:31 by agruet            #+#    #+#             */
-/*   Updated: 2025/01/05 17:48:07 by agruet           ###   ########.fr       */
+/*   Updated: 2025/10/12 13:38:15 by agruet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "game_of_life.h"
+#include "../headers/game_of_life.h"
 
 #define INITIAL_CELL_SIZE 20
 #define WINDOW_WIDTH 800
@@ -89,7 +89,7 @@ int	main(int ac, char **av)
 	// Create tab
 	int maximum_size = 10;
 	t_cell	**tab;
-	tab = malloc(sizeof(t_cell *) * maximum_size);
+	tab = calloc(maximum_size, sizeof(t_cell *));
 	if (!tab)
 		return (1);
 	int tab_size = 0;
@@ -185,32 +185,8 @@ int	main(int ac, char **av)
 						int cell_y = (mouse_y - offset_y) / cell_size;
 
 						// Create a new t_cell at coords
-						t_cell	*new_cell;
-						new_cell = malloc(sizeof(t_cell));
-						if (!new_cell)
+						if (!insert_tab(new_cell(cell_x, cell_y), &tab, &tab_size, &maximum_size))
 							return (1);
-						new_cell->state = 1;
-						new_cell->x = cell_x;
-						new_cell->y = cell_y;
-
-						int	contains = 0;
-
-						if (tab && tab_size > 0)
-							contains = tab_contains_double(tab, new_cell, tab_size);
-						if (contains == 0)
-							tab_size++;
-
-						if (tab_size > maximum_size) {
-							maximum_size += 10;
-							tab = realloc(tab, sizeof(t_cell *) * maximum_size);
-							if (!tab)
-								return (0);
-						}
-
-						if (contains == 0)
-							tab[tab_size - 1] = new_cell;
-						else
-							free(new_cell);
 					}
 					break;
 				}
@@ -225,7 +201,7 @@ int	main(int ac, char **av)
 						}
 						else
 						{
-							tab = malloc(sizeof(t_cell *) * 10);
+							tab = calloc(10, sizeof(t_cell *));
 							tab_size = 0;
 							maximum_size = 10;
 						}
@@ -235,9 +211,17 @@ int	main(int ac, char **av)
 					else if (event.key.keysym.sym == SDLK_c)
 					{
 						free_tab(tab, tab_size);
-						tab = malloc(sizeof(t_cell *) * 10);
+						tab = calloc(10, sizeof(t_cell *));
 						tab_size = 0;
 						maximum_size = 10;
+					}
+					else if (event.key.keysym.sym == SDLK_r)
+					{
+						free_tab(tab, tab_size);
+						tab = calloc(10, sizeof(t_cell *));
+						tab_size = 0;
+						maximum_size = 10;
+						generate_random(&tab, &tab_size, &maximum_size);
 					}
 					break;
 				}

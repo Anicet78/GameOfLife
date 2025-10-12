@@ -6,7 +6,7 @@
 /*   By: agruet <agruet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/09 21:03:32 by agruet            #+#    #+#             */
-/*   Updated: 2024/12/08 12:00:40 by agruet           ###   ########.fr       */
+/*   Updated: 2025/04/12 14:29:43 by agruet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <unistd.h>
 # include <SDL2/SDL.h>
 # include <math.h>
+# include <time.h>
 
 typedef struct s_cell
 {
@@ -36,5 +37,10 @@ int		verify_cell_hl(t_cell *calc, t_cell **newtab, int new_size);
 t_cell	**verify_tab(t_cell **calc, int calc_size, t_cell **newtab, int new_size, int (*vc)(t_cell *, t_cell **, int));
 t_cell	**add_neighbors(t_cell **newtab, int new_size, int game);
 t_cell	**get_newtab(t_cell **tab, int new_size, int game);
+
+int		insert_tab(t_cell *new_cell, t_cell ***tab, int *tab_size, int *maximum_size);
+t_cell	*new_cell(int x, int y);
+
+void	generate_random(t_cell ***tab, int *tab_size, int *maximum_size);
 
 #endif

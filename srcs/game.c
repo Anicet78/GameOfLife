@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "game_of_life.h"
+#include "../headers/game_of_life.h"
 
 int	fill_result(t_cell **result, t_cell **calc, int calc_size, t_cell **newtab, int new_size, int (*vc)(t_cell *, t_cell **, int))
 {

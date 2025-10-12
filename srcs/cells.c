@@ -6,11 +6,11 @@
 /*   By: agruet <agruet@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/09 17:44:19 by agruet            #+#    #+#             */
-/*   Updated: 2025/01/05 17:20:04 by agruet           ###   ########.fr       */
+/*   Updated: 2025/10/12 13:38:05 by agruet           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "game_of_life.h"
+#include "../headers/game_of_life.h"
 
 void	add_cell(t_cell **calc, int x, int y, int *i, t_cell **newtab, int new_size)
 {
