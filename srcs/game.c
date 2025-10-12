@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/07 11:32:36 by marvin            #+#    #+#             */
-/*   Updated: 2024/09/07 11:32:36 by marvin           ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../headers/game_of_life.h"
 
 int	fill_result(t_cell **result, t_cell **calc, int calc_size, t_cell **newtab, int new_size, int (*vc)(t_cell *, t_cell **, int))
