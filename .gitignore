@@ -1,0 +1,9 @@
+# VSCode
+.vscode
+
+# Objects
+objs/
+objs_wasm/
+
+# Binary
+GameOfLife

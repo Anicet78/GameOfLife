@@ -1,0 +1,9 @@
+services:
+  emscripten:
+    image: emscripten/emsdk:5.0.4
+    container_name: emscripten-c
+    working_dir: /app
+    volumes:
+      - ./game:/app
+      - ./web/public/wasm:/app/build
+    command: ["make", "-j", "wasm"]
